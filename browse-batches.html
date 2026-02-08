@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Batches - Oxia Learning</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="logo.png" alt="Oxia Learning" class="logo-img">
+                    <span class="logo-text">Oxia Learning</span>
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">S</div>
+                    <div class="user-details">
+                        <h4 id="userName">Student Name</h4>
+                        <span class="user-role">Student</span>
+                    </div>
+                </div>
+            </div>
+
+            <nav>
+                <ul class="sidebar-nav">
+                    <li>
+                        <a href="student-dashboard.html">
+                            <span class="icon">📊</span>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="browse-batches.html" class="active">
+                            <span class="icon">🛒</span>
+                            <span>Browse Batches</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="my-purchases.html">
+                            <span class="icon">📦</span>
+                            <span>My Purchases</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" id="logoutBtn">
+                            <span class="icon">🚪</span>
+                            <span>Logout</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="dashboard-header">
+                <div class="dashboard-title">
+                    <h1>Browse Batches</h1>
+                    <p>Explore and purchase learning batches</p>
+                </div>
+            </header>
+
+            <div class="dashboard-body">
+                <div class="content-section">
+                    <div id="batchesContainer" class="batch-grid">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Purchase Modal -->
+    <div id="purchaseModal" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3>Purchase Batch</h3>
+                <button class="close-modal" id="closePurchaseModal">&times;</button>
+            </div>
+
+            <div id="purchaseSteps">
+                <!-- Step 1: Batch Details -->
+                <div id="step1" class="purchase-step">
+                    <div class="batch-purchase-info">
+                        <h4 id="modalBatchName" style="color: var(--primary-dark); margin-bottom: 1rem;"></h4>
+                        <p id="modalBatchDescription" style="color: var(--text-gray); margin-bottom: 1rem;"></p>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: var(--light-bg); border-radius: var(--radius-md); margin-bottom: 1.5rem;">
+                            <span style="font-weight: 600;">Total Price:</span>
+                            <span id="modalBatchPrice" style="font-size: 1.5rem; font-weight: 700; color: var(--success);"></span>
+                        </div>
+                    </div>
+
+                    <form id="purchaseForm">
+                        <div class="form-group">
+                            <label class="form-label">Full Name *</label>
+                            <input type="text" id="buyerName" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Email Address *</label>
+                            <input type="email" id="buyerEmail" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Phone Number *</label>
+                            <input type="tel" id="buyerPhone" class="form-input" placeholder="+1 234 567 8900" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block btn-large">
+                            Proceed to Payment
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Step 2: Payment QR Code -->
+                <div id="step2" class="purchase-step hidden">
+                    <div class="payment-instructions">
+                        <h4 style="color: var(--primary-dark); margin-bottom: 1rem;">Payment Instructions</h4>
+                        <p style="color: var(--text-gray); margin-bottom: 1.5rem;">
+                            Scan the QR code below to make payment. After payment, upload the screenshot as proof.
+                        </p>
+
+                        <!-- QR Code Display -->
+                        <div class="qr-container" style="text-align: center; margin-bottom: 2rem;">
+                            <img id="paymentQR" src="" alt="Payment QR Code" style="max-width: 300px; width: 100%; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);">
+                            <p style="margin-top: 1rem; font-weight: 600; color: var(--primary-dark);">
+                                Amount to Pay: <span id="paymentAmount"></span>
+                            </p>
+                        </div>
+
+                        <!-- Upload Payment Screenshot -->
+                        <form id="paymentProofForm">
+                            <div class="form-group">
+                                <label class="form-label">Upload Payment Screenshot *</label>
+                                <input type="file" id="paymentScreenshot" class="form-input" accept="image/*" required>
+                                <small style="color: var(--text-gray); display: block; margin-top: 0.5rem;">
+                                    Please upload a clear screenshot of your payment confirmation
+                                </small>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Transaction ID / Reference Number (Optional)</label>
+                                <input type="text" id="transactionId" class="form-input" placeholder="Enter transaction ID if available">
+                            </div>
+
+                            <div style="display: flex; gap: 1rem;">
+                                <button type="button" class="btn btn-outline" id="backToForm">Back</button>
+                                <button type="submit" class="btn btn-primary" style="flex: 1;">Submit Purchase Request</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Step 3: Success -->
+                <div id="step3" class="purchase-step hidden">
+                    <div style="text-align: center; padding: 2rem;">
+                        <div style="font-size: 4rem; margin-bottom: 1rem;">✅</div>
+                        <h3 style="color: var(--success); margin-bottom: 1rem;">Purchase Request Submitted!</h3>
+                        <p style="color: var(--text-gray); margin-bottom: 2rem;">
+                            Your purchase request has been submitted successfully. An admin will verify your payment and approve your access within 24-48 hours.
+                        </p>
+                        <p style="color: var(--text-gray); margin-bottom: 2rem;">
+                            You can check the status in the "My Purchases" section.
+                        </p>
+                        <button class="btn btn-primary" id="closeSuccessModal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script type="module" src="firebase-config.js"></script>
+    <script type="module" src="browse-batches.js"></script>
+</body>
+</html>

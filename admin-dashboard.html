@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Oxia Learning</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="logo.png" alt="Oxia Learning" class="logo-img">
+                    <span class="logo-text">Oxia Learning</span>
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">A</div>
+                    <div class="user-details">
+                        <h4 id="userName">Admin Name</h4>
+                        <span class="user-role">Administrator</span>
+                    </div>
+                </div>
+            </div>
+
+            <nav>
+                <ul class="sidebar-nav">
+                    <li>
+                        <a href="#analytics" class="active" data-section="analytics">
+                            <span class="icon">📊</span>
+                            <span>Analytics</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#purchase-requests" data-section="purchase-requests">
+                            <span class="icon">💳</span>
+                            <span>Purchase Requests</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#payment-settings" data-section="payment-settings">
+                            <span class="icon">⚙️</span>
+                            <span>Payment QR</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#content" data-section="content">
+                            <span class="icon">📂</span>
+                            <span>Content Management</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#users" data-section="users">
+                            <span class="icon">👥</span>
+                            <span>User Management</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#batches" data-section="batches">
+                            <span class="icon">🧑‍🏫</span>
+                            <span>Batch Management</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" id="logoutBtn">
+                            <span class="icon">🚪</span>
+                            <span>Logout</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="dashboard-header">
+                <div class="dashboard-title">
+                    <h1 id="sectionTitle">Analytics Dashboard</h1>
+                    <p id="sectionSubtitle">Platform overview and statistics</p>
+                </div>
+            </header>
+
+            <div class="dashboard-body">
+                <!-- Analytics Section -->
+                <section id="analyticsSection" class="dashboard-section">
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <div class="card-icon">💰</div>
+                                <div class="card-info">
+                                    <h3>Total Revenue</h3>
+                                </div>
+                            </div>
+                            <div class="card-value" id="totalRevenue">$0</div>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <div class="card-icon">👥</div>
+                                <div class="card-info">
+                                    <h3>Total Users</h3>
+                                </div>
+                            </div>
+                            <div class="card-value" id="totalUsers">0</div>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <div class="card-icon">📚</div>
+                                <div class="card-info">
+                                    <h3>Total Batches</h3>
+                                </div>
+                            </div>
+                            <div class="card-value" id="totalBatches">0</div>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <div class="card-icon">📄</div>
+                                <div class="card-info">
+                                    <h3>Total Resources</h3>
+                                </div>
+                            </div>
+                            <div class="card-value" id="totalResources">0</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Purchase Requests Section -->
+                <section id="purchase-requestsSection" class="dashboard-section hidden">
+                    <div class="content-section">
+                        <div class="section-header-dashboard">
+                            <h2>💳 Purchase Requests</h2>
+                        </div>
+                        <div id="purchaseRequestsList">
+                            <div class="loading"><div class="spinner"></div></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Payment Settings Section -->
+                <section id="payment-settingsSection" class="dashboard-section hidden">
+                    <div class="content-section">
+                        <div class="section-header-dashboard">
+                            <h2>⚙️ Payment QR Code Settings</h2>
+                        </div>
+                        <div style="max-width: 600px;">
+                            <p style="color: var(--text-gray); margin-bottom: 2rem;">
+                                Upload a QR code image that students will use to make payments. This QR code will be shown to students during the purchase process.
+                            </p>
+                            <form id="paymentQRForm">
+                                <div class="form-group">
+                                    <label class="form-label">Current QR Code</label>
+                                    <div id="currentQRDisplay" style="text-align: center; padding: 2rem; background: var(--light-bg); border-radius: var(--radius-md);">
+                                        <p style="color: var(--text-gray);">No QR code uploaded yet</p>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Upload New QR Code</label>
+                                    <input type="file" id="paymentQRFile" class="form-input" accept="image/*">
+                                </div>
+                                <button type="submit" class="btn btn-primary">Upload QR Code</button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Content Management Section -->
+                <section id="contentSection" class="dashboard-section hidden">
+                    <div class="content-section">
+                        <div class="section-header-dashboard">
+                            <h2>📂 Upload Content</h2>
+                            <button class="btn btn-primary" id="toggleUploadForm">+ Add Content</button>
+                        </div>
+
+                        <!-- Upload Form -->
+                        <div id="uploadForm" class="hidden" style="margin-bottom: 2rem;">
+                            <form id="contentUploadForm">
+                                <div class="form-group">
+                                    <label class="form-label">Content Type</label>
+                                    <select id="contentType" class="form-select">
+                                        <option value="pdf">PDF Document</option>
+                                        <option value="video">YouTube Video</option>
+                                    </select>
+                                </div>
+
+                                <div id="pdfUploadFields">
+                                    <div class="form-group">
+                                        <label class="form-label">PDF Title</label>
+                                        <input type="text" id="pdfTitle" class="form-input" placeholder="Enter PDF title">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">PDF File</label>
+                                        <input type="file" id="pdfFile" class="form-input" accept=".pdf">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Assign to Batch (Optional)</label>
+                                        <select id="pdfBatchId" class="form-select">
+                                            <option value="">General Content</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div id="videoUploadFields" class="hidden">
+                                    <div class="form-group">
+                                        <label class="form-label">Video Title</label>
+                                        <input type="text" id="videoTitle" class="form-input" placeholder="Enter video title">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">YouTube Video ID</label>
+                                        <input type="text" id="videoId" class="form-input" placeholder="e.g., dQw4w9WgXcQ">
+                                        <small style="color: var(--text-gray); font-size: 0.875rem;">
+                                            Get the ID from YouTube URL: https://youtube.com/watch?v=<strong>VIDEO_ID</strong>
+                                        </small>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Assign to Batch (Optional)</label>
+                                        <select id="videoBatchId" class="form-select">
+                                            <option value="">General Content</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary">Upload Content</button>
+                            </form>
+                        </div>
+
+                        <!-- Content Lists -->
+                        <div style="margin-top: 2rem;">
+                            <h3 style="margin-bottom: 1rem; color: var(--primary-dark);">📄 Uploaded PDFs</h3>
+                            <div id="adminPdfsList" class="content-grid">
+                                <div class="loading"><div class="spinner"></div></div>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 2rem;">
+                            <h3 style="margin-bottom: 1rem; color: var(--primary-dark);">▶️ Uploaded Videos</h3>
+                            <div id="adminVideosList" class="content-grid">
+                                <div class="loading"><div class="spinner"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- User Management Section -->
+                <section id="usersSection" class="dashboard-section hidden">
+                    <div class="content-section">
+                        <div class="section-header-dashboard">
+                            <h2>👥 User Management</h2>
+                        </div>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody">
+                                <tr>
+                                    <td colspan="5" style="text-align: center;">
+                                        <div class="loading"><div class="spinner"></div></div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Batch Management Section -->
+                <section id="batchesSection" class="dashboard-section hidden">
+                    <div class="content-section">
+                        <div class="section-header-dashboard">
+                            <h2>🧑‍🏫 Batch Management</h2>
+                            <button class="btn btn-primary" id="createBatchBtn">+ Create Batch</button>
+                        </div>
+                        <div id="adminBatchesList" class="batch-grid">
+                            <div class="loading"><div class="spinner"></div></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Create Batch Modal -->
+    <div id="batchModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Batch</h3>
+                <button class="close-modal" id="closeBatchModal">&times;</button>
+            </div>
+            <form id="batchForm">
+                <div class="form-group">
+                    <label class="form-label">Batch Name</label>
+                    <input type="text" id="batchName" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea id="batchDescription" class="form-input" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Price ($)</label>
+                    <input type="number" id="batchPrice" class="form-input" min="0" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Create Batch</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script type="module" src="firebase-config.js"></script>
+    <script type="module" src="admin-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Purchases - Oxia Learning</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="logo.png" alt="Oxia Learning" class="logo-img">
+                    <span class="logo-text">Oxia Learning</span>
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">S</div>
+                    <div class="user-details">
+                        <h4 id="userName">Student Name</h4>
+                        <span class="user-role">Student</span>
+                    </div>
+                </div>
+            </div>
+
+            <nav>
+                <ul class="sidebar-nav">
+                    <li>
+                        <a href="student-dashboard.html">
+                            <span class="icon">📊</span>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="browse-batches.html">
+                            <span class="icon">🛒</span>
+                            <span>Browse Batches</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="my-purchases.html" class="active">
+                            <span class="icon">📦</span>
+                            <span>My Purchases</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" id="logoutBtn">
+                            <span class="icon">🚪</span>
+                            <span>Logout</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="dashboard-header">
+                <div class="dashboard-title">
+                    <h1>My Purchases</h1>
+                    <p>Track your purchase requests and approved batches</p>
+                </div>
+            </header>
+
+            <div class="dashboard-body">
+                <!-- Approved Purchases -->
+                <div class="content-section">
+                    <div class="section-header-dashboard">
+                        <h2>✅ Approved Purchases</h2>
+                    </div>
+                    <div id="approvedPurchases" class="batch-grid">
+                        <div class="loading"><div class="spinner"></div></div>
+                    </div>
+                </div>
+
+                <!-- Pending Purchases -->
+                <div class="content-section" style="margin-top: 2rem;">
+                    <div class="section-header-dashboard">
+                        <h2>⏳ Pending Requests</h2>
+                    </div>
+                    <div id="pendingPurchases">
+                        <div class="loading"><div class="spinner"></div></div>
+                    </div>
+                </div>
+
+                <!-- Rejected Purchases -->
+                <div class="content-section" style="margin-top: 2rem;">
+                    <div class="section-header-dashboard">
+                        <h2>❌ Rejected Requests</h2>
+                    </div>
+                    <div id="rejectedPurchases">
+                        <div class="loading"><div class="spinner"></div></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script type="module" src="firebase-config.js"></script>
+    <script type="module" src="my-purchases.js"></script>
+</body>
+</html>
